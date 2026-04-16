@@ -1,0 +1,17 @@
+# vim: set ft=systemd:
+[Unit]
+After=network-online.target
+Description=AI Insider by buff.systems
+
+[Container]
+ContainerName=ai_insider
+Image=localhost/ai-insider:latest
+PublishPort=7777:7778
+Volume=ai_insider_local:/home/ai-insider/.local
+Volume=/srv/ai-insider/Projects:/Projects
+
+[Service]
+Restart=never
+
+[Install]
+WantedBy=multi-user.target
